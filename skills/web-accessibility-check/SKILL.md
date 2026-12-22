@@ -61,7 +61,7 @@ This is a design review, not a certificate of conformance.
 Blockers
 - Payment · Pay button label: 1.4.3 Contrast (Minimum) · AA · EN 301 549 9.1.4.3 · Measured
   White on #7FB2F0 is 2.2:1, needs 4.5:1.
-  Fix: use #1F5FBF (5.6:1) for the button fill.
+  Fix: use #1F5FBF (6.1:1) for the button fill.
 
 Major
 - ...
@@ -91,7 +91,7 @@ When the person mentions the European Accessibility Act, EN 301 549, or legal re
 - Whether the product looks in scope (online shop, banking, e-books, transport tickets, electronic communication) or whether it's unclear. Never give a legal verdict; say a legal or compliance lead decides.
 - Whether the screens in scope show an accessibility statement or a link to one, if a footer or settings screen is included.
 - Whether help and contact are reachable and pass the same checks (3.2.6, 1.4.3, 2.5.8).
-- That criteria marked "WCAG 2.2, expected in the next EN 301 549" are already required by WCAG 2.2 but not yet by EN 301 549 V3.2.1.
+- That criteria marked "new in V4.1.1, not in V3.2.1" are required by EN 301 549 V4.1.1 (WCAG 2.2) but not by V3.2.1. Which version gives a presumption of conformity depends on which one the EU Official Journal cites at the time; say so rather than assuming.
 
 ## Working in each place
 

@@ -4,7 +4,7 @@ The 22 WCAG 2.2 Level A and AA success criteria this plugin checks at the design
 
 Each criterion has:
 - **Level:** A or AA
-- **EN 301 549:** the matching clause in EN 301 549 V3.2.1, the European standard behind the European Accessibility Act. Criteria new in WCAG 2.2 are not in V3.2.1 yet; they are marked "WCAG 2.2, expected in the next EN 301 549".
+- **EN 301 549:** the matching clause in EN 301 549, the European standard behind the European Accessibility Act. Web clauses follow the WCAG number (clause 9.1.4.3 is criterion 1.4.3). V4.1.1, published on 2 September 2026, brings in WCAG 2.2. V3.2.1 (WCAG 2.1) was still the version cited in the EU Official Journal in late 2026, with V4.1.1 expected to replace it. The six criteria new in WCAG 2.2 are marked "new in V4.1.1, not in V3.2.1".
 - **Rule:** what it asks, in plain words
 - **Why:** who it helps
 - **Check:** how to find it in a design
@@ -43,7 +43,7 @@ These are numbers. Compute them from real values, never judge by eye.
 
 ### 2.5.8 Target Size (Minimum)
 - **Level:** AA
-- **EN 301 549:** WCAG 2.2, expected in the next EN 301 549
+- **EN 301 549:** 9.2.5.8 (new in V4.1.1, not in V3.2.1)
 - **Rule:** Things people click or tap are at least 24 by 24px. A smaller target passes if a 24px circle centred on it doesn't overlap another target or another target's circle.
 - **Why:** People with tremors, limited dexterity or a phone in one hand miss small targets and hit the wrong one.
 - **Check:** Measure the clickable area (not just the visible icon) of icon buttons, close buttons, checkboxes, pagination numbers, tag remove buttons and table row actions. For small ones, check the spacing to the next target.
@@ -53,7 +53,7 @@ These are numbers. Compute them from real values, never judge by eye.
 
 ### 2.4.11 Focus Not Obscured (Minimum)
 - **Level:** AA
-- **EN 301 549:** WCAG 2.2, expected in the next EN 301 549
+- **EN 301 549:** 9.2.4.11 (new in V4.1.1, not in V3.2.1)
 - **Rule:** When an item gets keyboard focus, it is not completely hidden by things the page itself puts on top: sticky headers and footers, cookie banners, chat buttons, toasts.
 - **Why:** Keyboard users lose track of where they are when focus moves under a sticky bar.
 - **Check:** Find sticky or fixed layers. Look for screens or scroll states where a focusable item would sit fully under them. Flag cookie banners and side sheets that don't close and don't take focus.
@@ -113,7 +113,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 
 ### 2.5.7 Dragging Movements
 - **Level:** AA
-- **EN 301 549:** WCAG 2.2, expected in the next EN 301 549
+- **EN 301 549:** 9.2.5.7 (new in V4.1.1, not in V3.2.1)
 - **Rule:** Anything done by dragging can also be done with single clicks or taps, unless dragging is essential.
 - **Why:** People using a head pointer, eye tracking or a shaky hand can click but can't hold and drag.
 - **Check:** Find reorderable lists, kanban boards, sliders, range pickers, drag-to-upload areas and map panning. Is there a click alternative (move up and down buttons, a menu, tapping a point on the slider, a Browse button)?
@@ -206,7 +206,7 @@ These need more than one screen. When only one screen is given, check what you c
 
 ### 3.2.6 Consistent Help
 - **Level:** A
-- **EN 301 549:** WCAG 2.2, expected in the next EN 301 549
+- **EN 301 549:** 9.3.2.6 (new in V4.1.1, not in V3.2.1)
 - **Rule:** If help (contact details, a contact form, a chat, a help page link) appears on several pages, it is in the same relative place on each.
 - **Why:** People who get stuck need to find help quickly, without searching each page again.
 - **Check:** Find help links, chat buttons, phone numbers and contact links across screens. Are they in the same place on each (for example always in the footer, or always top right)?
@@ -215,7 +215,7 @@ These need more than one screen. When only one screen is given, check what you c
 
 ### 3.3.7 Redundant Entry
 - **Level:** A
-- **EN 301 549:** WCAG 2.2, expected in the next EN 301 549
+- **EN 301 549:** 9.3.3.7 (new in V4.1.1, not in V3.2.1)
 - **Rule:** Information people already entered in the same process is filled in for them or offered to pick, not asked for again.
 - **Why:** Typing the same thing twice is hard for people with memory, motor or cognitive disabilities, and leads to mistakes.
 - **Check:** Look along the flow for repeated questions: delivery then billing address, email typed again on a later step, the same details asked in two steps.
@@ -225,7 +225,7 @@ These need more than one screen. When only one screen is given, check what you c
 
 ### 3.3.8 Accessible Authentication (Minimum)
 - **Level:** AA
-- **EN 301 549:** WCAG 2.2, expected in the next EN 301 549
+- **EN 301 549:** 9.3.3.8 (new in V4.1.1, not in V3.2.1)
 - **Rule:** Login and verification don't depend on a cognitive test (remembering a password, solving a puzzle, typing characters from an image, doing maths) unless there is another way, or help with it: paste is allowed, password managers can fill the field, or it's a recognition test of objects or the person's own content.
 - **Why:** People with memory, reading or dyslexia-related difficulties can't pass transcription and puzzle tests.
 - **Check:** Login, sign up, password reset and two-step screens. Look for text CAPTCHAs, maths puzzles, split code fields that might block paste, "type your password again" with paste blocked, and security questions with no other way in.
@@ -271,7 +271,7 @@ When working from code, some of these can be checked too (for example alt text, 
 ## The European Accessibility Act, in short
 
 - The European Accessibility Act (Directive (EU) 2019/882) has applied since 28 June 2025. It covers products and services such as online shops, banking, e-books, transport tickets and electronic communication, sold in the EU.
-- It doesn't list tests of its own. Its requirements are met by following EN 301 549, which brings in WCAG at Level A and AA.
+- It doesn't list tests of its own. Following the version of EN 301 549 cited in the EU Official Journal gives a presumption of conformity. EN 301 549 brings in WCAG at Level A and AA: WCAG 2.1 in V3.2.1, WCAG 2.2 in V4.1.1. Check which version is cited at the time of the review.
 - Services must also publish information on how they meet the requirements (Annex V of the Directive), and their support and help must be accessible.
 - Microenterprises providing services are exempt.
 - Each country enforces it through its own national law.
