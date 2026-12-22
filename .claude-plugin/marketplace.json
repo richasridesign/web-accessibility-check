@@ -1,0 +1,14 @@
+{
+  "name": "web-accessibility-check",
+  "owner": {
+    "name": "Richa Srivastava"
+  },
+  "description": "Web accessibility check: review designs against WCAG 2.2 A and AA before handoff.",
+  "plugins": [
+    {
+      "name": "web-accessibility-check",
+      "source": "./",
+      "description": "Checks your designs against 22 WCAG 2.2 Level A and AA criteria before handoff, and reports each issue by severity with its fix and its EN 301 549 clause."
+    }
+  ]
+}

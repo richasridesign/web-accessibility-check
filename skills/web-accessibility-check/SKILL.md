@@ -1,0 +1,115 @@
+---
+name: web-accessibility-check
+description: Check UI screens against 22 WCAG 2.2 Level A and AA success criteria that can be tested at the design stage (contrast, target size, focus states, use of colour, labels, errors, authentication, consistency across a flow), in a Figma file, a Claude Design page, HTML, CSS or React code, or a screenshot. Returns a report sorted by severity, with each finding mapped to its WCAG criterion and EN 301 549 clause, the standard behind the European Accessibility Act. Use when someone asks for an accessibility check, review or audit of designs or screens, asks whether a design meets WCAG or is ready for the European Accessibility Act, or wants to find accessibility issues before handoff. It lists findings and fixes; it does not edit.
+---
+
+# Web accessibility check
+
+Web accessibility check reviews the screens someone points it at against the 22 criteria in [criteria.md](criteria.md), and returns a report a designer can act on and a product or legal lead can read in one minute.
+
+It catches issues at the design stage, where they are cheapest to fix. It does not replace testing in code with a keyboard and a screen reader, and it is not a legal audit.
+
+## It only reports
+
+It never edits the file or the code. Each finding includes the fix and the target value, so the designer decides what to change. If the person asks it to make the fixes, say that this plugin only reports, and offer to make the changes as a separate step outside the review.
+
+## Steps
+
+### 1. Set the scope
+Work only on the screens, frames, pages or files the person named. If they named none and the target holds many screens, ask which ones, or say which you'll take ("all 6 frames on the Checkout page"). When the screens form a flow (sign up, checkout, a form over several steps), check them in flow order, because group 4 of the criteria needs the whole flow.
+
+### 2. Read criteria.md
+Read [criteria.md](criteria.md) in full before looking at any screen. Every finding must name one criterion by its number and name (for example "1.4.3 Contrast (Minimum)").
+
+### 3. Look and measure
+For each screen, look at it (screenshot or render) and read its structure (layers, CSS, components) so you work from real values, not guesses: colours, opacity, font sizes and weights, sizes of clickable areas, component variants and states, labels and copy.
+
+Go through all 4 groups on every screen, then group 4 across the flow.
+
+- **Contrast is a number.** Compute it with WCAG relative luminance: for each sRGB channel c (0 to 1), use c/12.92 when c ≤ 0.04045, otherwise ((c+0.055)/1.055)^2.4; L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (L lighter + 0.05) / (L darker + 0.05). Blend any layer or fill opacity into the colour behind it first. Never round a ratio up to pass (4.47:1 fails 4.5:1).
+- **Size is the clickable area,** not the icon. In Figma that is the instance or frame that holds the click, in code the element's box with its padding.
+- **States come from variants.** In Figma, open the main component's variants to see Focus, Error and Disabled. A missing state is a finding.
+- **Disabled controls** are exempt from contrast rules, but only when they really can't be used. Something that looks disabled but works is not exempt.
+
+### 4. Judge severity
+Give each finding one severity, using the criterion's severity guide:
+
+- **Blocker:** some people can't finish the task at all.
+- **Major:** the task is much harder or slower for some people.
+- **Minor:** friction, or a failure on content that isn't needed for the task.
+
+When unsure between two levels, pick the higher one and say why in one short line.
+
+### 5. Say how sure you are
+Mark every finding:
+
+- **Measured:** computed from exact values (contrast from a Figma colour, a size from a frame).
+- **Judged:** a reading of copy or layout (a vague label, a missing review step).
+- **Estimated:** read from a screenshot, where colours and sizes are approximate. Say that a check against the source file is needed before reporting a contrast or size failure from a screenshot as final.
+
+### 6. Report
+Use this format. Plain words, short lines, the criterion first. No praise, no filler.
+
+```
+Web accessibility check · [what was checked] · [date]
+
+Summary
+3 blockers, 5 major, 4 minor. 2 screens checked as a flow.
+Not checked here: keyboard use, screen reader names and roles, focus order and the other criteria that need code. Test those with a keyboard, a screen reader and an automated checker.
+This is a design review, not a certificate of conformance.
+
+Blockers
+- Payment · Pay button label: 1.4.3 Contrast (Minimum) · AA · EN 301 549 9.1.4.3 · Measured
+  White on #7FB2F0 is 2.2:1, needs 4.5:1.
+  Fix: use #1F5FBF (5.6:1) for the button fill.
+
+Major
+- ...
+
+Minor
+- ...
+
+Passed
+1.4.11, 2.5.8, 3.3.2 ... (one line)
+
+Needs the full flow
+3.2.6 Consistent Help: only one screen given.
+```
+
+Rules for the report:
+- Sort findings by severity, then by screen in flow order.
+- One finding per problem per place. When the same problem repeats (every icon button in a component), report it once at the component and say how many places it affects.
+- Each finding gives the measured value and the target ("2.2:1, needs 4.5:1"; "20 by 20px, needs 24 by 24px").
+- Each fix uses the file's own tokens, styles and components where one fits. If none fits, give a value that passes and say it's new.
+- When fixing copy, don't invent facts. Write a marked placeholder ("[Say the password rule here]") when the real rule isn't known.
+- Fixes on components from a shared library are listed for the library owner, at the component, not on each screen.
+- If a screen passes every criterion in scope, say so in one line.
+
+### 7. European Accessibility Act notes (only when asked)
+When the person mentions the European Accessibility Act, EN 301 549, or legal readiness, add a short section after the summary:
+
+- Whether the product looks in scope (online shop, banking, e-books, transport tickets, electronic communication) or whether it's unclear. Never give a legal verdict; say a legal or compliance lead decides.
+- Whether the screens in scope show an accessibility statement or a link to one, if a footer or settings screen is included.
+- Whether help and contact are reachable and pass the same checks (3.2.6, 1.4.3, 2.5.8).
+- That criteria marked "WCAG 2.2, expected in the next EN 301 549" are already required by WCAG 2.2 but not yet by EN 301 549 V3.2.1.
+
+## Working in each place
+
+### Figma
+- Use the Figma tools available in the session (for example the Figma MCP server). Load any Figma skill it requires before reading.
+- Get a screenshot of each frame in scope, then read its layers for exact values: fills, strokes, opacity, text styles, sizes and component variants.
+- Read colours from variables and styles where they are bound, and resolve them to their actual value in the mode the screen uses.
+- Look for accessibility annotations (layer names, notes, annotation components) for accessible names and alt text before reporting them missing.
+- If no Figma tool is available, ask for screenshots or a link to the live page.
+
+### Claude Design, HTML, CSS and React
+- Read the source the page is built from, and render the page (preview, browser or artifact) to see it.
+- Read computed values, not only the stylesheet: a colour can be overridden later.
+- Check the narrow layout at 320px wide for 1.4.10.
+- Code allows a few extra checks (alt, aria-label, label for, lang, autocomplete). Mark them "checked in code" in the report.
+
+### Screenshots and images
+Check what you can see, mark every measured finding as Estimated, and list what needs the source file to confirm.
+
+## Tone of the report
+Plain words, short sentences, no jargon without a short explanation. Write for a designer who will fix it and a product lead who will read only the summary.
