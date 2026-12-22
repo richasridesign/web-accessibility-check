@@ -29,7 +29,8 @@ Go through all 4 groups on every screen, then group 4 across the flow.
 - **Contrast is a number.** Compute it with WCAG relative luminance: for each sRGB channel c (0 to 1), use c/12.92 when c ≤ 0.04045, otherwise ((c+0.055)/1.055)^2.4; L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (L lighter + 0.05) / (L darker + 0.05). Blend any layer or fill opacity into the colour behind it first. Never round a ratio up to pass (4.47:1 fails 4.5:1). Browsers can report computed colours as oklab(), oklch() or color(); convert them to sRGB first (for example, paint the colour on a 1 by 1 canvas and read the pixel), or the ratios come out wrong.
 - **Text on photos** can't be measured once. Check it against the lightest part of the image behind it, and on carousels against several slides; mark it Estimated.
 - **Size is the clickable area,** not the icon. In Figma that is the instance or frame that holds the click, in code the element's box with its padding.
-- **States come from variants.** In Figma, open the main component's variants to see Focus, Error and Disabled. A missing state is a finding.
+- **States come from variants.** In Figma, list the variants of every component set used on the screens (buttons, fields, checkboxes, tabs). A set with no Focus or Error variant is a finding, reported once at the component, not on every screen that uses it. Check every Variant and Size: a set can have Focused on Ghost buttons only.
+- **The colour behind a layer** can come from a sibling shape (a card rectangle drawn under the text), not only a parent frame. Check the screenshot when the computed background looks wrong.
 - **Disabled controls** are exempt from contrast rules, but only when they really can't be used. Something that looks disabled but works is not exempt.
 
 ### 4. Judge severity
@@ -112,7 +113,8 @@ When the person mentions the European Accessibility Act, EN 301 549, or legal re
 - Use the Figma tools available in the session (for example the Figma MCP server). Load any Figma skill it requires before reading.
 - Get a screenshot of each frame in scope, then read its layers for exact values: fills, strokes, opacity, text styles, sizes and component variants.
 - Read colours from variables and styles where they are bound, and resolve them to their actual value in the mode the screen uses.
-- Look for accessibility annotations (layer names, notes, annotation components) for accessible names and alt text before reporting them missing.
+- Look for accessibility annotations (layer names, notes, annotation components) for accessible names and alt text before reporting them missing. If the file has none at all, say so once in the summary and report only the icon-only controls and meaningful images that need a name.
+- When the link points at a large section or page (many flows), say which flows you'll check before starting, picking the ones with sign-in and forms first, and list the rest as not checked.
 - If no Figma tool is available, ask for screenshots or a link to the live page.
 
 ### Claude Design, HTML, CSS and React
