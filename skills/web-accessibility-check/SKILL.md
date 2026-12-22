@@ -38,6 +38,8 @@ Give each finding one severity, using the criterion's severity guide:
 - **Major:** the task is much harder or slower for some people.
 - **Minor:** friction, or a failure on content that isn't needed for the task.
 
+Blocker is only for elements people need to finish the task. When a criterion's guide says Blocker but the element isn't needed for the task (a close button on a page that works without it), use Major.
+
 When unsure between two levels, pick the higher one and say why in one short line.
 
 ### 5. Say how sure you are
@@ -46,6 +48,8 @@ Mark every finding:
 - **Measured:** computed from exact values (contrast from a Figma colour, a size from a frame).
 - **Judged:** a reading of copy or layout (a vague label, a missing review step).
 - **Estimated:** read from a screenshot, where colours and sizes are approximate. Say that a check against the source file is needed before reporting a contrast or size failure from a screenshot as final.
+
+When the page can't be rendered, read values from the source, and mark anything that depends on layout (spacing between targets, what a sticky layer covers, reflow) as Judged with "confirm in a browser".
 
 ### 6. Report
 Use this format. Plain words, short lines, the criterion first. No praise, no filler.
@@ -72,6 +76,9 @@ Minor
 Passed
 1.4.11, 2.5.8, 3.3.2 ... (one line)
 
+Also checked in code (only when working from code)
+3.1.1 Language of Page: <html> has no lang attribute.
+
 Needs the full flow
 3.2.6 Consistent Help: only one screen given.
 ```
@@ -79,8 +86,9 @@ Needs the full flow
 Rules for the report:
 - Sort findings by severity, then by screen in flow order.
 - One finding per problem per place. When the same problem repeats (every icon button in a component), report it once at the component and say how many places it affects.
+- When one element fails several criteria (a close button that is too small, too faint and has no name), report it as one finding under its highest severity, with one line per criterion giving its value and fix.
 - Each finding gives the measured value and the target ("2.2:1, needs 4.5:1"; "20 by 20px, needs 24 by 24px").
-- Each fix uses the file's own tokens, styles and components where one fits. If none fits, give a value that passes and say it's new.
+- Each fix uses the file's own tokens, styles and components where one fits. In code without tokens, a value already used in the file counts as the file's own. If none fits, give a value that passes and say it's new.
 - When fixing copy, don't invent facts. Write a marked placeholder ("[Say the password rule here]") when the real rule isn't known.
 - Fixes on components from a shared library are listed for the library owner, at the component, not on each screen.
 - If a screen passes every criterion in scope, say so in one line.

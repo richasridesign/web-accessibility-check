@@ -91,6 +91,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **Why:** About 1 in 12 men and 1 in 200 women have a colour vision deficiency. Screen readers don't read colour either.
 - **Check:** Status shown only by a coloured dot or text colour (red for failed, green for done). Errors shown only by a red border. Links inside body text with no underline that differ only by colour. Charts where the legend is colour only. Required fields marked only by colour.
 - **Fix:** Add a second cue: a label, an icon, an underline, a pattern or a text prefix. For inline links, underline them.
+- **Inline links:** a link with no underline passes only if its colour has at least 3:1 contrast with the body text around it and it gains an underline or another visual cue on hover and focus. Below 3:1, or with no cue on hover and focus, it fails.
 - **Severity guide:** Blocker when the only sign of an error is colour. Major for statuses and links. Minor for decorative colour coding repeated in text nearby.
 
 ### 1.4.13 Content on Hover or Focus
@@ -109,7 +110,8 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **Why:** People who can't see colour, and screen reader users, can't fix an error they can't find.
 - **Check:** Every form has an error state. In it, the field is marked with more than colour, and a text message near the field says what is wrong. For long forms, a summary at the top lists the errors.
 - **Fix:** Add the error state with a text message under or above the field and an icon. If the form has none, list it as a finding.
-- **Severity guide:** Blocker when a form has no error state with text. Major when the message is vague.
+- **Severity guide:** Blocker when a form has no error state with text. Major when the field in error isn't named or is marked by colour alone.
+- **Split with 3.3.3:** 3.3.1 covers whether the field and the error are identified. Whether the message says how to fix it belongs to 3.3.3, so a vague message is one 3.3.3 finding, not two.
 
 ### 2.5.7 Dragging Movements
 - **Level:** AA
@@ -239,7 +241,7 @@ These need more than one screen. When only one screen is given, check what you c
 - **Why:** A mistake in a payment or a deletion is costly, and some people make input errors more often.
 - **Check:** Payment, order, contract, booking, delete and submit screens. Is there a review step, a confirmation, or an undo?
 - **Fix:** Add a review screen before submit, a confirmation dialog that names what will happen ("Delete 3 invoices?"), or an undo.
-- **Severity guide:** Blocker for payments and permanent deletes with none of the three. Major otherwise.
+- **Severity guide:** Blocker for payments and permanent deletes with none of the three. Major when only some fields are checked and there is no review or undo. When a review step may sit on another screen that wasn't given, report what the screen shows and list it under "Needs the full flow".
 
 ---
 
