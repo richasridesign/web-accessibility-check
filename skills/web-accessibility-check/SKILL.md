@@ -26,7 +26,8 @@ For each screen, look at it (screenshot or render) and read its structure (layer
 
 Go through all 4 groups on every screen, then group 4 across the flow.
 
-- **Contrast is a number.** Compute it with WCAG relative luminance: for each sRGB channel c (0 to 1), use c/12.92 when c ≤ 0.04045, otherwise ((c+0.055)/1.055)^2.4; L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (L lighter + 0.05) / (L darker + 0.05). Blend any layer or fill opacity into the colour behind it first. Never round a ratio up to pass (4.47:1 fails 4.5:1).
+- **Contrast is a number.** Compute it with WCAG relative luminance: for each sRGB channel c (0 to 1), use c/12.92 when c ≤ 0.04045, otherwise ((c+0.055)/1.055)^2.4; L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (L lighter + 0.05) / (L darker + 0.05). Blend any layer or fill opacity into the colour behind it first. Never round a ratio up to pass (4.47:1 fails 4.5:1). Browsers can report computed colours as oklab(), oklch() or color(); convert them to sRGB first (for example, paint the colour on a 1 by 1 canvas and read the pixel), or the ratios come out wrong.
+- **Text on photos** can't be measured once. Check it against the lightest part of the image behind it, and on carousels against several slides; mark it Estimated.
 - **Size is the clickable area,** not the icon. In Figma that is the instance or frame that holds the click, in code the element's box with its padding.
 - **States come from variants.** In Figma, open the main component's variants to see Focus, Error and Disabled. A missing state is a finding.
 - **Disabled controls** are exempt from contrast rules, but only when they really can't be used. Something that looks disabled but works is not exempt.
@@ -79,6 +80,10 @@ Passed
 Also checked in code (only when working from code)
 3.1.1 Language of Page: <html> has no lang attribute.
 
+Also found (outside the 22 criteria)
+- Photo carousel moves every few seconds with no pause button (2.2.2 Pause, Stop, Hide, Level A).
+- Review notes left in live copy: "[VERIFY with store]" in 3 FAQ answers.
+
 Needs the full flow
 3.2.6 Consistent Help: only one screen given.
 ```
@@ -92,6 +97,7 @@ Rules for the report:
 - When fixing copy, don't invent facts. Write a marked placeholder ("[Say the password rule here]") when the real rule isn't known.
 - Fixes on components from a shared library are listed for the library owner, at the component, not on each screen.
 - If a screen passes every criterion in scope, say so in one line.
+- Report clear problems you notice outside the 22 criteria under "Also found", in one line each: content that moves on its own with no pause (2.2.2), review notes or placeholders left in live copy ("[VERIFY]", "TODO", "Lorem ipsum"), and links whose text doesn't match where they go. Keep them out of the severity counts.
 
 ### 7. European Accessibility Act notes (only when asked)
 When the person mentions the European Accessibility Act, EN 301 549, or legal readiness, add a short section after the summary:
