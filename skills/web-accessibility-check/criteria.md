@@ -39,6 +39,7 @@ These are numbers. Compute them from real values, never judge by eye.
 - **Check:** Measure input and control borders against the background, icon-only buttons against their background, focus indicators against the colours around them, selected versus unselected states, and chart lines or segments that carry meaning.
 - **Fix:** Darken the border, icon or indicator. If a control's shape is only shown by a pale fill, add a border that passes.
 - **Exceptions:** inactive controls, and controls the browser draws without any styling.
+- **Sliders and charts:** a slider's thumb must pass. Its track needs to pass only when the track is the only way to see the value or the range; a pale unfilled track beside a value field is Minor. A chart or progress bar whose meaning is also given in text ("75 %", "Limit 90 %") doesn't need its graphic parts to pass.
 - **Severity guide:** Blocker when the only thing showing a field or button is a failing border. Major for focus rings and states. Minor for decorative icons beside text.
 
 ### 2.5.8 Target Size (Minimum)
@@ -56,7 +57,7 @@ These are numbers. Compute them from real values, never judge by eye.
 - **EN 301 549:** 9.2.4.11 (new in V4.1.1, not in V3.2.1)
 - **Rule:** When an item gets keyboard focus, it is not completely hidden by things the page itself puts on top: sticky headers and footers, cookie banners, chat buttons, toasts.
 - **Why:** Keyboard users lose track of where they are when focus moves under a sticky bar.
-- **Check:** Find sticky or fixed layers. Look for screens or scroll states where a focusable item would sit fully under them. Flag cookie banners and side sheets that don't close and don't take focus.
+- **Check:** Find sticky or fixed layers, including floating contact or chat buttons. Look for screens or scroll states where a focusable item would sit fully under them, at desktop width and at 320px, where a floating button covers much more of the page. Flag cookie banners and side sheets that don't close and don't take focus. In code, scroll-padding-top equal to a sticky header's height is the usual fix, so check for it before reporting.
 - **Fix:** Add scroll padding equal to the sticky layer's height, make small banners dismissible, or move the layer so it doesn't cover content.
 - **Severity guide:** Major. Blocker when the covered item is needed to finish the task.
 
@@ -108,7 +109,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **EN 301 549:** 9.3.3.1
 - **Rule:** When an input error is found automatically, the field in error is identified and the error is described in text.
 - **Why:** People who can't see colour, and screen reader users, can't fix an error they can't find.
-- **Check:** Every form has an error state. In it, the field is marked with more than colour, and a text message near the field says what is wrong. For long forms, a summary at the top lists the errors.
+- **Check:** Every form has an error state. In it, the field is marked with more than colour, and a text message near the field says what is wrong. For long forms, a summary at the top lists the errors. Also check what happens to a value outside the allowed range (common in calculators): a field that silently replaces it (99 years becomes 30) with no message fails, because people don't notice their input changed.
 - **Fix:** Add the error state with a text message under or above the field and an icon. If the form has none, list it as a finding.
 - **Severity guide:** Blocker when a form has no error state with text. Major when the field in error isn't named or is marked by colour alone.
 - **Split with 3.3.3:** 3.3.1 covers whether the field and the error are identified. Whether the message says how to fix it belongs to 3.3.3, so a vague message is one 3.3.3 finding, not two.
@@ -169,7 +170,7 @@ These are about words and labels. Read the copy, not only the layout.
 - **EN 301 549:** 9.3.3.2
 - **Rule:** Every input has a label or instructions, and fields with a format or a requirement say so up front.
 - **Why:** Placeholder text disappears when people start typing, so people with memory or attention difficulties lose the label.
-- **Check:** Fields that use placeholder text as the only label. Required fields that aren't marked. Fields with a format (dates, phone numbers, passwords with rules) that don't show it before typing. Groups of radios or checkboxes with no question above them.
+- **Check:** Fields that use placeholder text as the only label. Required fields that aren't marked. Fields with a format (dates, phone numbers, passwords with rules) or limits (minimum and maximum amount, years, rate) that don't show it before typing. Groups of radios or checkboxes with no question above them.
 - **Fix:** Add a visible label above or beside the field. Mark required fields (an asterisk plus a note that it means required, or the word "required"). Show the format as helper text below the label.
 - **Severity guide:** Blocker for fields labelled only by placeholder on a main form. Major for unmarked required fields and missing formats.
 

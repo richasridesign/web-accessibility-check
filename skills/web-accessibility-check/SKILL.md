@@ -114,6 +114,9 @@ When the person mentions the European Accessibility Act, EN 301 549, or legal re
 - Read the source the page is built from, and render the page (preview, browser or artifact) to see it.
 - Read computed values, not only the stylesheet: a colour can be overridden later.
 - Check the narrow layout at 320px wide for 1.4.10.
+- Test focus with the Tab key, not by focusing elements from a script: many sites show focus styles only for keyboard focus (focus-visible), so a scripted focus can look like a missing focus state.
+- Try one out-of-range or wrong value in each kind of field and see what the page does (3.3.1, 3.3.3). Never submit a form that sends data, applies for something or contacts anyone.
+- A cookie or consent banner is part of the page: check it like any other content first, then dismiss it with the option that shares the least data.
 - Code allows a few extra checks (alt, aria-label, label for, lang, autocomplete). Mark them "checked in code" in the report.
 
 ### Screenshots and images
