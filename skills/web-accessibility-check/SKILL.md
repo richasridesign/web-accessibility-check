@@ -1,11 +1,11 @@
 ---
 name: web-accessibility-check
-description: Check UI screens against 22 WCAG 2.2 Level A and AA success criteria that can be tested at the design stage (contrast, target size, focus states, use of colour, labels, errors, authentication, consistency across a flow), in a Figma file, a Claude Design page, HTML, CSS or React code, or a screenshot. Returns a report sorted by severity, with each finding mapped to its WCAG criterion and EN 301 549 clause, the standard behind the European Accessibility Act. Use when someone asks for an accessibility check, review or audit of designs or screens, asks whether a design meets WCAG or is ready for the European Accessibility Act, or wants to find accessibility issues before handoff. It lists findings and fixes; it does not edit.
+description: Check UI screens against 23 WCAG 2.2 Level A and AA success criteria that can be tested at the design stage (contrast, target size, focus states, auto-moving content, use of colour, labels, errors, authentication, consistency across a flow), in a Figma file, a Claude Design page, HTML, CSS or React code, or a screenshot. Returns a report sorted by severity, with each finding mapped to its WCAG criterion and EN 301 549 clause, the standard behind the European Accessibility Act. Use when someone asks for an accessibility check, review or audit of designs or screens, asks whether a design meets WCAG or is ready for the European Accessibility Act, or wants to find accessibility issues before handoff. It lists findings and fixes; it does not edit.
 ---
 
 # Web accessibility check
 
-Web accessibility check reviews the screens someone points it at against the 22 criteria in [criteria.md](criteria.md), and returns a report a designer can act on and a product or legal lead can read in one minute.
+Web accessibility check reviews the screens someone points it at against the 23 criteria in [criteria.md](criteria.md), and returns a report a designer can act on and a product or legal lead can read in one minute.
 
 It catches issues at the design stage, where they are cheapest to fix. It does not replace testing in code with a keyboard and a screen reader, and it is not a legal audit.
 
@@ -80,8 +80,7 @@ Passed
 Also checked in code (only when working from code)
 3.1.1 Language of Page: <html> has no lang attribute.
 
-Also found (outside the 22 criteria)
-- Photo carousel moves every few seconds with no pause button (2.2.2 Pause, Stop, Hide, Level A).
+Also found (outside the 23 criteria)
 - Review notes left in live copy: "[VERIFY with store]" in 3 FAQ answers.
 
 Needs the full flow
@@ -97,7 +96,7 @@ Rules for the report:
 - When fixing copy, don't invent facts. Write a marked placeholder ("[Say the password rule here]") when the real rule isn't known.
 - Fixes on components from a shared library are listed for the library owner, at the component, not on each screen.
 - If a screen passes every criterion in scope, say so in one line.
-- Report clear problems you notice outside the 22 criteria under "Also found", in one line each: content that moves on its own with no pause (2.2.2), review notes or placeholders left in live copy ("[VERIFY]", "TODO", "Lorem ipsum"), and links whose text doesn't match where they go. Keep them out of the severity counts.
+- Report clear problems you notice outside the 23 criteria under "Also found", in one line each: review notes or placeholders left in live copy ("[VERIFY]", "TODO", "Lorem ipsum"), and links whose text doesn't match where they go. Keep them out of the severity counts.
 
 ### 7. European Accessibility Act notes (only when asked)
 When the person mentions the European Accessibility Act, EN 301 549, or legal readiness, add a short section after the summary:

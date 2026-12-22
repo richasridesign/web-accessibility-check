@@ -1,8 +1,8 @@
 {
   "name": "web-accessibility-check",
   "displayName": "Web accessibility check",
-  "version": "0.1.0",
-  "description": "Checks your designs against 22 WCAG 2.2 Level A and AA criteria before handoff, in Figma, Claude Design or code, and reports each issue by severity with its fix and its EN 301 549 clause, the standard behind the European Accessibility Act.",
+  "version": "0.2.0",
+  "description": "Checks your designs against 23 WCAG 2.2 Level A and AA criteria before handoff, in Figma, Claude Design or code, and reports each issue by severity with its fix and its EN 301 549 clause, the standard behind the European Accessibility Act.",
   "author": {
     "name": "Richa Srivastava"
   },

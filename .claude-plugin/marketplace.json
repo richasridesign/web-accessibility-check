@@ -8,7 +8,7 @@
     {
       "name": "web-accessibility-check",
       "source": "./",
-      "description": "Checks your designs against 22 WCAG 2.2 Level A and AA criteria before handoff, and reports each issue by severity with its fix and its EN 301 549 clause."
+      "description": "Checks your designs against 23 WCAG 2.2 Level A and AA criteria before handoff, and reports each issue by severity with its fix and its EN 301 549 clause."
     }
   ]
 }

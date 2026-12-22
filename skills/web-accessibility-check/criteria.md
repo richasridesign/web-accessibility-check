@@ -1,6 +1,6 @@
 # Web accessibility check: the criteria
 
-The 22 WCAG 2.2 Level A and AA success criteria this plugin checks at the design stage: in a Figma file, a Claude Design page, HTML or React code, or a screenshot.
+The 23 WCAG 2.2 Level A and AA success criteria this plugin checks at the design stage: in a Figma file, a Claude Design page, HTML or React code, or a screenshot.
 
 Each criterion has:
 - **Level:** A or AA
@@ -13,7 +13,7 @@ Each criterion has:
 
 The rules are written in plain words from WCAG 2.2 and W3C's "Understanding WCAG 2.2". When a case is unclear, the official text wins.
 
-22 criteria in 4 groups.
+23 criteria in 4 groups.
 
 ---
 
@@ -122,6 +122,16 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **Check:** Find reorderable lists, kanban boards, sliders, range pickers, drag-to-upload areas and map panning. Is there a click alternative (move up and down buttons, a menu, tapping a point on the slider, a Browse button)?
 - **Fix:** Add the alternative: arrow buttons or a "Move to" menu for reordering, plus and minus buttons or a number field for sliders, a Browse files button for upload.
 - **Severity guide:** Blocker when dragging is the only way to finish the task. Major otherwise.
+
+### 2.2.2 Pause, Stop, Hide
+- **Level:** A
+- **EN 301 549:** 9.2.2.2
+- **Rule:** Anything that moves, blinks or scrolls on its own, starts automatically, lasts more than 5 seconds and sits beside other content has a way to pause, stop or hide it. Content that updates on its own (live scores, tickers, feeds) can be paused, stopped, hidden or set to update less often.
+- **Why:** Movement pulls attention away from what people are reading. People with attention, reading or vestibular difficulties can't focus on the page, and people who read slowly or use magnifiers miss slides before they can read them.
+- **Check:** Find carousels and sliders that advance on their own, auto-playing video or animation, marquees and tickers, blinking badges, and feeds that refresh themselves. Is there a visible pause or stop control? In Figma, check the component for an autoplay note and a pause button state; in code, watch the page for 10 seconds without touching it.
+- **Fix:** Add a visible pause button (and play to resume), or don't advance automatically. Stop the movement when the pointer hovers or keyboard focus enters it, as well as when pause is pressed. Animations that run once and stop within 5 seconds are fine.
+- **Exceptions:** movement that is essential to the activity (a progress spinner while loading, a live video someone started).
+- **Severity guide:** Major for an auto-advancing carousel or auto-playing video with no pause. Blocker when the moving content holds something people need to act on (a slide with the only link to an offer) and moves away before they can reach it. Minor for small looping animations under 5 seconds that restart.
 
 ---
 
@@ -260,7 +270,7 @@ These Level A and AA criteria can't be checked reliably from a design. The repor
 - 1.4.5 Images of Text
 - 1.4.12 Text Spacing
 - 2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.1.4 Character Key Shortcuts
-- 2.2.1 Timing Adjustable, 2.2.2 Pause, Stop, Hide
+- 2.2.1 Timing Adjustable
 - 2.3.1 Three Flashes or Below Threshold
 - 2.4.1 Bypass Blocks, 2.4.2 Page Titled, 2.4.3 Focus Order, 2.4.5 Multiple Ways
 - 2.5.1 Pointer Gestures, 2.5.2 Pointer Cancellation, 2.5.3 Label in Name, 2.5.4 Motion Actuation
