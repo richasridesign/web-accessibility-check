@@ -49,6 +49,7 @@ Mark every finding:
 
 - **Measured:** computed from exact values (contrast from a Figma colour, a size from a frame).
 - **Judged:** a reading of copy or layout (a vague label, a missing review step).
+- **Read from code:** an exact fact in the source (a missing alt, an onfocus="blur()", a fixed width). Mark behaviour that comes from it (focus never shows) as Judged, confirm in a browser.
 - **Estimated:** read from a screenshot, where colours and sizes are approximate. Say that a check against the source file is needed before reporting a contrast or size failure from a screenshot as final.
 
 When the page can't be rendered, read values from the source, and mark anything that depends on layout (spacing between targets, what a sticky layer covers, reflow) as Judged with "confirm in a browser".
@@ -76,7 +77,10 @@ Minor
 - ...
 
 Passed
-1.4.11, 2.5.8, 3.3.2 ... (one line)
+1.4.11, 2.5.8, 3.3.2 ... (one line, with the measured value or the exception in brackets where it helps)
+
+Not applicable
+2.5.7 (no dragging), 3.3.8 (no sign-in) ...
 
 Also checked in code (only when working from code)
 3.1.1 Language of Page: <html> has no lang attribute.
@@ -97,6 +101,10 @@ Rules for the report:
 - When fixing copy, don't invent facts. Write a marked placeholder ("[Say the password rule here]") when the real rule isn't known.
 - Fixes on components from a shared library are listed for the library owner, at the component, not on each screen.
 - If a screen passes every criterion in scope, say so in one line.
+- Code-only failures that block people (keyboard traps, links keyboard users can't reach) go in "Also checked in code" with a severity, and the summary names them in one line, so a reader of the summary doesn't miss them.
+- Say in the summary what you left out of scope, such as a host site's header and footer around the product, demo frames or third-party widgets.
+- When a form only checks input on the server and you can't submit it, list 3.3.1 and 3.3.3 under "Needs the full flow", not as findings.
+- When the person names pages but no task, say which task you judged Blocker against (for example "Home, then Survey, then Submit").
 - Report clear problems you notice outside the 23 criteria under "Also found", in one line each: review notes or placeholders left in live copy ("[VERIFY]", "TODO", "Lorem ipsum"), and links whose text doesn't match where they go. Keep them out of the severity counts.
 
 ### 7. European Accessibility Act notes (only when asked)

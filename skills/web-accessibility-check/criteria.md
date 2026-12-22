@@ -26,7 +26,7 @@ These are numbers. Compute them from real values, never judge by eye.
 - **EN 301 549:** 9.1.4.3
 - **Rule:** Text has a contrast ratio of at least 4.5:1 with its background. Large text needs 3:1. Large means at least 24px regular, or at least 18.66px bold (18pt and 14pt).
 - **Why:** People with low vision, older eyes or a phone in sunlight can't read faint text.
-- **Check:** For every text layer, take its colour and the colour directly behind it. Blend any opacity into the background first. Compute the ratio with WCAG relative luminance. Check placeholder text, helper text, disabled-looking but active text, text on images and text on coloured tags.
+- **Check:** For every text layer, take its colour and the colour directly behind it. Blend any opacity into the background first. Compute the ratio with WCAG relative luminance. Check placeholder text, helper text, disabled-looking but active text, text on images, text inside images of text (read the pixels), text on coloured tags, and the hover, focus and selected states of text: a link that passes in its default state can fail on hover.
 - **Fix:** Darken the text or lighten the background until it passes. Pick the nearest colour from the file's own tokens that passes.
 - **Exceptions:** logos, purely decorative text, text in inactive (disabled) controls, and text that is part of a picture with other important content.
 - **Severity guide:** Blocker on primary actions, form labels and error messages. Major on body text. Minor on secondary meta text that is still above 3:1.
@@ -39,6 +39,7 @@ These are numbers. Compute them from real values, never judge by eye.
 - **Check:** Measure input and control borders against the background, icon-only buttons against their background, focus indicators against the colours around them, selected versus unselected states, and chart lines or segments that carry meaning.
 - **Fix:** Darken the border, icon or indicator. If a control's shape is only shown by a pale fill, add a border that passes.
 - **Exceptions:** inactive controls, and controls the browser draws without any styling.
+- **Current page in navigation:** when the selected item is shown only by a faint tint but the page heading also names the page, report it as Minor.
 - **Sliders and charts:** a slider's thumb must pass. Its track needs to pass only when the track is the only way to see the value or the range; a pale unfilled track beside a value field is Minor. A chart or progress bar whose meaning is also given in text ("75 %", "Limit 90 %") doesn't need its graphic parts to pass.
 - **Severity guide:** Blocker when the only thing showing a field or button is a failing border. Major for focus rings and states. Minor for decorative icons beside text.
 
@@ -49,7 +50,7 @@ These are numbers. Compute them from real values, never judge by eye.
 - **Why:** People with tremors, limited dexterity or a phone in one hand miss small targets and hit the wrong one.
 - **Check:** Measure the clickable area (not just the visible icon) of icon buttons, close buttons, checkboxes, pagination numbers, tag remove buttons and table row actions. For small ones, check the spacing to the next target.
 - **Fix:** Grow the clickable area to at least 24px (padding around the icon is enough), or space small targets apart.
-- **Exceptions:** links inside a sentence, targets whose size is essential (a map pin), browser-drawn controls, and a small target that has a same-function target elsewhere on the page that passes.
+- **Exceptions:** links inside a sentence, targets whose size is essential (a map pin), browser-drawn controls (only when the author hasn't changed their size or font), and a small target that has a same-function target elsewhere on the page that passes.
 - **Severity guide:** Major for close, delete and primary actions. Minor elsewhere.
 
 ### 2.4.11 Focus Not Obscured (Minimum)
@@ -81,7 +82,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **EN 301 549:** 9.2.4.7
 - **Rule:** Everything people can reach with a keyboard shows a visible focus indicator.
 - **Why:** Keyboard and switch users need to see where they are, the way mouse users see the pointer.
-- **Check:** Every interactive component (buttons, links, inputs, checkboxes, tabs, cards that are clickable, menu items) has a focus state, and that state looks different from Default and Hover. Watch for focus styles removed in CSS (outline: none with nothing in its place).
+- **Check:** Every interactive component (buttons, links, inputs, checkboxes, tabs, cards that are clickable, menu items) has a focus state, and that state looks different from Default and Hover. Watch for focus styles removed in CSS (outline: none with nothing in its place) or by script (onfocus="blur()"), and resolve which focus rule actually wins (specificity and !important) before calling a focus style present.
 - **Fix:** Add a focus state: a ring or outline that passes 1.4.11 (3:1 against the colours around it). Add it in the component, not per screen.
 - **Severity guide:** Blocker when there is no focus state at all on the main actions. Major for components with a focus state too faint to see.
 
@@ -164,7 +165,7 @@ These are about words and labels. Read the copy, not only the layout.
 - **Why:** Screen reader users often list all links on a page. "Learn more, Learn more, Click here" tells them nothing.
 - **Check:** Links and link-style buttons that read "Learn more", "Read more", "Click here", "Here", "View", "Details", especially when several on one screen read the same but go to different places.
 - **Fix:** Name the destination: "Learn more about pricing", "View invoice 2041". If the visible text must stay short, note an accessible name for developers.
-- **Severity guide:** Major when several identical links go to different places. Minor for a single vague link with clear context.
+- **Severity guide:** Major when identical links go to different places and nothing around them (sentence, paragraph, list item, table cell) says where. When the surrounding text makes each destination clear, it passes WCAG; report it as Minor best practice. Minor for a single vague link with clear context.
 
 ### 2.4.6 Headings and Labels
 - **Level:** AA
@@ -234,6 +235,7 @@ These need more than one screen. When only one screen is given, check what you c
 - **Check:** Look along the flow for repeated questions: delivery then billing address, email typed again on a later step, the same details asked in two steps.
 - **Fix:** Pre-fill the field, or add a choice like "Same as delivery address".
 - **Exceptions:** when entering it again is essential (a memory game), needed for security (confirm a new password), or the old entry is no longer valid.
+- **Same-step confirm fields** ("Retype email" next to "Email"): a grey area, since the criterion is about information from earlier in the process. Report it as Minor and Judged, say it's debatable, and suggest showing the email back for checking instead.
 - **Severity guide:** Major.
 
 ### 3.3.8 Accessible Authentication (Minimum)
