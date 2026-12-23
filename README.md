@@ -26,6 +26,26 @@ It only reports. It never edits your file or your code.
 
 Six of them are new in WCAG 2.2. Each criterion has a plain-language rule, who it helps, how to check it in a design, how to fix it and a severity guide. Read them all in [criteria.md](skills/web-accessibility-check/criteria.md).
 
+## How it was tested
+
+In December 2026 the plugin was tested blind on two sites built to fail accessibility on purpose, each with a published list of its known issues. Each run used only the plugin's own instructions and could not see the answer list. Both sites were checked from their source code.
+
+| Site | Known issues in scope | Caught in scope | Caught of all known issues |
+|---|---|---|---|
+| W3C's Before and After Demonstration, Home and Survey pages (2012) | 13 of 17 | 11 and 12 (85%, 92%) | 12 and 13 of 17 (71%, 76%) |
+| Synergise, a deliberately inaccessible React CRM (2026) | 30 of 68 | 29 and 28 (97%, 93%) | 60 and 56 of 68 (88%, 82%) |
+
+Each site was checked twice, in separate runs. "In scope" means the issue falls under one of the 23 criteria. The rest are code-level issues such as heading levels, table captions and keyboard handlers, which the plugin notes when it reads code but doesn't set out to cover.
+
+What the tests showed:
+
+- **What it missed:** in every run, a link styled like a heading and a missing phone number format hint. In one run each, radio buttons not grouped in code and an unlabelled progress bar.
+- **False alarms:** on W3C's fixed version of the same pages it raised no blockers and no clear false alarms. Two of its six findings there come from rules added to WCAG after those pages were fixed in 2012 (reflow and target size).
+- **Consistency:** both runs on each site found the same blockers. A few severity calls differed, and the instructions were tightened after each test.
+- **Beyond the answer lists:** both sites had real issues their authors didn't list, such as toast colours that fail contrast and an animation that never stops. The plugin found them in every run.
+
+Limits: two sites and four runs is a small sample, and the sites were read as source, not used in a browser. Read the full write-ups in [benchmarks](benchmarks/).
+
 ## What it won't do
 
 - Replace testing in code. Keyboard use, screen reader names, focus order and the other criteria that need a running product are listed in every report as "test in code".
