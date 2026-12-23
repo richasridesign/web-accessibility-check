@@ -27,8 +27,9 @@ For each screen, look at it (screenshot or render) and read its structure (layer
 Go through all 4 groups on every screen, then group 4 across the flow.
 
 - **Contrast is a number.** Compute it with WCAG relative luminance: for each sRGB channel c (0 to 1), use c/12.92 when c ≤ 0.04045, otherwise ((c+0.055)/1.055)^2.4; L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (L lighter + 0.05) / (L darker + 0.05). Blend any layer or fill opacity into the colour behind it first. Never round a ratio up to pass (4.47:1 fails 4.5:1). Browsers can report computed colours as oklab(), oklch() or color(); convert them to sRGB first (for example, paint the colour on a 1 by 1 canvas and read the pixel), or the ratios come out wrong.
+- **Text on gradients, overlays and animated backgrounds** is measured at its worst point, not its average, and marked Estimated when the background moves.
 - **Text on photos** can't be measured once. Check it against the lightest part of the image behind it, and on carousels against several slides; mark it Estimated.
-- **Size is the clickable area,** not the icon. In Figma that is the instance or frame that holds the click, in code the element's box with its padding.
+- **Size is the clickable area,** not the icon. In Figma that is the instance or frame that holds the click, in code the element's box with its padding. Before reporting a target under 24px, check the spacing exception: nothing else clickable within a 24px circle around it means it passes.
 - **States come from variants.** In Figma, list the variants of every component set used on the screens (buttons, fields, checkboxes, tabs). A set with no Focus or Error variant is a finding, reported once at the component, not on every screen that uses it. Check every Variant and Size: a set can have Focused on Ghost buttons only.
 - **The colour behind a layer** can come from a sibling shape (a card rectangle drawn under the text), not only a parent frame. Check the screenshot when the computed background looks wrong.
 - **Disabled controls** are exempt from contrast rules, but only when they really can't be used. Something that looks disabled but works is not exempt.
@@ -61,7 +62,7 @@ Use this format. Plain words, short lines, the criterion first. No praise, no fi
 Web accessibility check · [what was checked] · [date]
 
 Summary
-3 blockers, 5 major, 4 minor. 2 screens checked as a flow.
+3 blockers, 5 major, 4 minor in the 23 checks, plus 2 code-only blockers (see Also checked in code). 2 screens checked as a flow.
 Not checked here: keyboard use, screen reader names and roles, focus order and the other criteria that need code. Test those with a keyboard, a screen reader and an automated checker.
 This is a design review, not a certificate of conformance.
 
@@ -79,6 +80,12 @@ Minor
 Passed
 1.4.11, 2.5.8, 3.3.2 ... (one line, with the measured value or the exception in brackets where it helps)
 
+Passes here, fails elsewhere
+1.4.3: body text and Add button pass; the KPI labels fail (above).
+
+Best practice (passes WCAG, not counted)
+- "View details" on every card: passes in context; "View [name]" is clearer.
+
 Not applicable
 2.5.7 (no dragging), 3.3.8 (no sign-in) ...
 
@@ -90,12 +97,16 @@ Also found (outside the 23 criteria)
 
 Needs the full flow
 3.2.6 Consistent Help: only one screen given.
+
+Confirm in a browser
+Focus rings and border colours of the component library (its source wasn't available).
 ```
 
 Rules for the report:
 - Sort findings by severity, then by screen in flow order.
 - One finding per problem per place. When the same problem repeats (every icon button in a component), report it once at the component and say how many places it affects.
-- When one element fails several criteria (a close button that is too small, too faint and has no name), report it as one finding under its highest severity, with one line per criterion giving its value and fix.
+- When one element fails several criteria (a close button that is too small, too faint and has no name), report it as one finding under its highest severity, with one line per criterion giving its value and fix. When it also fails a code-only criterion (2.1.1 Keyboard), keep the finding where its in-scope criterion puts it and add the code-only criterion as one more line.
+- Put what can't be measured without rendering (a component library whose source isn't available, colours from design tokens you can't resolve) under "Confirm in a browser". "Needs the full flow" is only for screens or steps that weren't given.
 - Each finding gives the measured value and the target ("2.2:1, needs 4.5:1"; "20 by 20px, needs 24 by 24px").
 - Each fix uses the file's own tokens, styles and components where one fits. In code without tokens, a value already used in the file counts as the file's own. If none fits, give a value that passes and say it's new.
 - When fixing copy, don't invent facts. Write a marked placeholder ("[Say the password rule here]") when the real rule isn't known.
@@ -104,7 +115,7 @@ Rules for the report:
 - Code-only failures that block people (keyboard traps, links keyboard users can't reach) go in "Also checked in code" with a severity, and the summary names them in one line, so a reader of the summary doesn't miss them.
 - Say in the summary what you left out of scope, such as a host site's header and footer around the product, demo frames or third-party widgets.
 - When a form only checks input on the server and you can't submit it, list 3.3.1 and 3.3.3 under "Needs the full flow", not as findings.
-- When the person names pages but no task, say which task you judged Blocker against (for example "Home, then Survey, then Submit").
+- When the person names pages but no task, say which task you judged Blocker against (for example "Home, then Survey, then Submit"). For a whole app, take the main create, edit and open tasks of each page.
 - Report clear problems you notice outside the 23 criteria under "Also found", in one line each: review notes or placeholders left in live copy ("[VERIFY]", "TODO", "Lorem ipsum"), and links whose text doesn't match where they go. Keep them out of the severity counts.
 
 ### 7. European Accessibility Act notes (only when asked)

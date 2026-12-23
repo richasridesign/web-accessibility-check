@@ -94,7 +94,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **Check:** Status shown only by a coloured dot or text colour (red for failed, green for done). Errors shown only by a red border. Links inside body text with no underline that differ only by colour. Charts where the legend is colour only. Required fields marked only by colour.
 - **Fix:** Add a second cue: a label, an icon, an underline, a pattern or a text prefix. For inline links, underline them.
 - **Inline links:** a link with no underline passes only if its colour has at least 3:1 contrast with the body text around it and it gains an underline or another visual cue on hover and focus. Below 3:1, or with no cue on hover and focus, it fails.
-- **Severity guide:** Blocker when the only sign of an error is colour. Major for statuses and links. Minor for decorative colour coding repeated in text nearby.
+- **Severity guide:** Errors shown only by colour use the 3.3.1 guide, so both criteria give the same severity. Major for statuses and links. Minor for decorative colour coding repeated in text nearby.
 
 ### 1.4.13 Content on Hover or Focus
 - **Level:** AA
@@ -112,7 +112,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **Why:** People who can't see colour, and screen reader users, can't fix an error they can't find.
 - **Check:** Every form has an error state. In it, the field is marked with more than colour, and a text message near the field says what is wrong. For long forms, a summary at the top lists the errors. Also check what happens to a value outside the allowed range (common in calculators): a field that silently replaces it (99 years becomes 30) with no message fails, because people don't notice their input changed.
 - **Fix:** Add the error state with a text message under or above the field and an icon. If the form has none, list it as a finding.
-- **Severity guide:** Blocker when a form has no error state with text. Major when the field in error isn't named or is marked by colour alone.
+- **Severity guide:** Blocker when no field in the form ever shows error text (red borders only). Major when some fields show text and others only colour, or when the field in error isn't named.
 - **Split with 3.3.3:** 3.3.1 covers whether the field and the error are identified. Whether the message says how to fix it belongs to 3.3.3, so a vague message is one 3.3.3 finding, not two.
 
 ### 2.5.7 Dragging Movements
@@ -132,7 +132,7 @@ These need the component's states (variants in Figma, CSS states in code). A des
 - **Check:** Find carousels and sliders that advance on their own, auto-playing video or animation, marquees and tickers, blinking badges, and feeds that refresh themselves. Is there a visible pause or stop control? In Figma, check the component for an autoplay note and a pause button state; in code, watch the page for 10 seconds without touching it.
 - **Fix:** Add a visible pause button (and play to resume), or don't advance automatically. Stop the movement when the pointer hovers or keyboard focus enters it, as well as when pause is pressed. Animations that run once and stop within 5 seconds are fine.
 - **Exceptions:** movement that is essential to the activity (a progress spinner while loading, a live video someone started).
-- **Severity guide:** Major for an auto-advancing carousel or auto-playing video with no pause. Blocker when the moving content holds something people need to act on (a slide with the only link to an offer) and moves away before they can reach it. Minor for small looping animations under 5 seconds that restart.
+- **Severity guide:** Major for an auto-advancing carousel or auto-playing video with no pause. Blocker when the moving content holds something people need to act on (a slide with the only link to an offer) and moves away before they can reach it. Minor for subtle endless motion in a small area that doesn't sit next to text people read (a pulsing status dot). Animations that stop on their own within 5 seconds pass.
 
 ---
 
@@ -165,7 +165,7 @@ These are about words and labels. Read the copy, not only the layout.
 - **Why:** Screen reader users often list all links on a page. "Learn more, Learn more, Click here" tells them nothing.
 - **Check:** Links and link-style buttons that read "Learn more", "Read more", "Click here", "Here", "View", "Details", especially when several on one screen read the same but go to different places.
 - **Fix:** Name the destination: "Learn more about pricing", "View invoice 2041". If the visible text must stay short, note an accessible name for developers.
-- **Severity guide:** Major when identical links go to different places and nothing around them (sentence, paragraph, list item, table cell) says where. When the surrounding text makes each destination clear, it passes WCAG; report it as Minor best practice. Minor for a single vague link with clear context.
+- **Severity guide:** Major when identical links go to different places and nothing around them (sentence, paragraph, list item, table cell) says where. When the surrounding text makes each destination clear, it passes WCAG: list it under "Best practice", not as a finding, so it doesn't count. Minor for a single vague link with clear context.
 
 ### 2.4.6 Headings and Labels
 - **Level:** AA
@@ -174,7 +174,7 @@ These are about words and labels. Read the copy, not only the layout.
 - **Why:** People scan headings to find their way, and labels to know what to enter.
 - **Check:** Vague headings ("Overview", "Section 1", "Misc") that don't say what's below. Labels like "Name" when first and last name are separate, "Date" without saying which date, "Value" or "Field 1".
 - **Fix:** Rewrite to say what it is: "Billing address", "Start date". Keep it short.
-- **Severity guide:** Major for form labels. Minor for headings.
+- **Severity guide:** Major for form labels, and for table column headers that are the only label for their values. Minor for other headings.
 
 ### 3.3.2 Labels or Instructions
 - **Level:** A
@@ -254,7 +254,7 @@ These need more than one screen. When only one screen is given, check what you c
 - **Why:** A mistake in a payment or a deletion is costly, and some people make input errors more often.
 - **Check:** Payment, order, contract, booking, delete and submit screens. Is there a review step, a confirmation, or an undo?
 - **Fix:** Add a review screen before submit, a confirmation dialog that names what will happen ("Delete 3 invoices?"), or an undo.
-- **Severity guide:** Blocker for payments and permanent deletes with none of the three. Major when only some fields are checked and there is no review or undo. When a review step may sit on another screen that wasn't given, report what the screen shows and list it under "Needs the full flow".
+- **Severity guide:** Blocker for payments, legal commitments and permanent deletes of data that's hard to recreate, with none of the three. Major for low-stakes deletes that take a minute to redo (a pending invitation, a draft). Major when only some fields are checked and there is no review or undo. When a review step may sit on another screen that wasn't given, report what the screen shows and list it under "Needs the full flow".
 
 ---
 
