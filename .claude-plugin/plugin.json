@@ -8,6 +8,9 @@
   },
   "homepage": "https://github.com/richasridesign/web-accessibility-check",
   "repository": "https://github.com/richasridesign/web-accessibility-check",
+  "documentationUrl": "https://github.com/richasridesign/web-accessibility-check#readme",
+  "privacyPolicyUrl": "https://github.com/richasridesign/web-accessibility-check/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/richasridesign/web-accessibility-check/issues",
   "license": "MIT",
   "keywords": ["accessibility", "a11y", "wcag", "wcag-2.2", "european-accessibility-act", "en-301-549", "design-review", "figma"]
 }
