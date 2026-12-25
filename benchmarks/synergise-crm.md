@@ -3,7 +3,7 @@ Benchmark 2 · Synergise CRM (damienrobson-sage/accessibility-demo), a deliberat
 Setup
 - Answer key: the repo README's table of 68 seeded failures across 9 areas (layout, nav, notes, contacts, companies, pipeline, projects, dashboard, team settings).
 - 30 of the 68 fall inside the plugin's 23 criteria. 38 are code-structure issues outside its scope (heading levels, captions, landmarks, ARIA names, keyboard handlers, timing, language).
-- Blind copy: the source only (49 files), with all 70 "A11Y-FAIL" answer comments stripped and no README or tests. Two separate agents ran the skill from source; neither could open the repo or search the web. The app was not run, because that would mean installing and running third-party code.
+- Blind copy: the source only (49 files), with all 70 "A11Y-FAIL" answer comments stripped and no README or tests. It was checked from source in two separate runs; neither could open the repo or search the web. The app was not run, because that would mean executing third-party code.
 
 Catch rate
 | | Run A | Run B |

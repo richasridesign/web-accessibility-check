@@ -1,6 +1,6 @@
 # Web accessibility check
 
-A Claude plugin that checks your designs for accessibility before handoff, while issues are still cheap to fix. It works on a Figma file, a Claude Design page, or HTML, CSS and React code. Screenshots get an estimate.
+Checks your designs for accessibility before handoff, while issues are still cheap to fix. It's a skill for Claude, and it works on a Figma file, a Claude Design page, or HTML, CSS and React code. Screenshots get an estimate.
 
 It covers the 23 WCAG 2.2 Level A and AA success criteria that can be tested in a design. Each finding is mapped to its EN 301 549 clause, the European standard behind the European Accessibility Act, so the same report works for a designer and for a product or compliance lead.
 

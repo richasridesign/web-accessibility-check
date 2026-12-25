@@ -3,7 +3,7 @@ Benchmark · W3C Before and After Demonstration (BAD), Home and Survey pages · 
 Setup
 - Answer key: W3C's own annotated lists of issues on the inaccessible Home (10) and Survey (7) pages, 17 in all.
 - 13 of the 17 fall inside the plugin's 23 criteria (1.1.1, 2.4.4, 3.3.2, 1.4.1). 4 are code-structure issues outside its scope (reading order of columns, a list not marked up, a long select not grouped for keyboard use, a table built from paragraphs).
-- Three blind runs, each by a separate agent that read only SKILL.md and criteria.md and was told not to open W3C's issue pages: broken pages twice (runs A and B), fixed pages once. All worked from source code, without a browser.
+- Three blind runs, each separate, given only the plugin's own instructions and criteria, and told not to open W3C's issue pages: broken pages twice (runs A and B), fixed pages once. All worked from source code, without a browser.
 
 Catch rate on the broken pages
 | | Run A | Run B |
